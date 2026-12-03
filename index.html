@@ -188,8 +188,22 @@ details.past summary{cursor:pointer;font-weight:600;color:var(--muted);min-heigh
 .m-Bronze{background:var(--bronze)} .m-Silber{background:var(--silver)} .m-Gold{background:var(--goldm)} .m-Platin{background:var(--plat)}
 .tgroup{margin-bottom:30px}
 .tlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px 18px}
-.tlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:10px 12px;border-radius:10px;border:1px solid transparent}
-.tlist li .medal{margin-top:6px}
+.tlist li{border-radius:10px;border:1px solid transparent}
+.tlist summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:10px 12px;border-radius:10px;cursor:pointer;list-style:none}
+.tlist summary::-webkit-details-marker{display:none}
+.tlist summary:hover{background:var(--card2)}
+.tlist summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.tmore{grid-column:2;font:600 13px/1.2 var(--f-cond);color:var(--cyan);display:inline-flex;gap:6px;align-items:center}
+.tmore::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.tlist details[open] .tmore::after{transform:rotate(-135deg) translateY(-1px)}
+.tlist details[open]{background:var(--card)}
+.how{padding:2px 14px 14px 34px;display:grid;gap:8px;font-size:15px}
+.how .tip{color:var(--gold)}
+.how .flags{display:flex;flex-wrap:wrap;gap:6px}
+.how .flag{font:700 12px/1 var(--f-cond);border-radius:999px;padding:4px 8px;background:var(--card2);color:var(--muted)}
+.how .flag.warn{background:var(--pink);color:var(--on-hot)}
+.how a{font-size:13px}
+.tlist summary .medal{margin-top:6px}
 .tname{font:700 17px/1.25 var(--f-cond)}
 .tdesc{grid-column:2;font-size:14px;color:var(--muted)}
 .tflag{font:600 13px/1.3 var(--f-cond);color:var(--muted);white-space:nowrap}
@@ -412,7 +426,7 @@ footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:g
     <div class="wrap">
       <div class="head">
         <h2>Trophäen</h2>
-        <p>Der Spielstand kommt jeden Abend von PSN. Cheats sperren Trophäen, also erst nach der Platin benutzen.</p>
+        <p>Der Spielstand kommt jeden Abend von PSN. Tipp eine Trophäe an, dann siehst du, wie du sie bekommst. Cheats sperren Trophäen, also erst nach der Platin benutzen.</p>
       </div>
 
       <div class="progress">
@@ -803,6 +817,20 @@ footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:g
   const countMiss=()=>{missNow.concat(missPast).forEach(g=>{const n=g.items.filter(it=>local.has(it.id)).length;$("cnt-"+g.k).textContent=n+" / "+g.items.length+" erledigt";});};
   const paintMiss=()=>{$("miss").innerHTML=missNow.map(missGroup).join("");$("miss-past").innerHTML=missPast.map(missGroup).join("");countMiss();};
   let lastSt=null;
+  let how={};
+  const openT=new Set();
+  const howHtml=t=>{
+    const x=how[t[0]];
+    if(!x||typeof x.how!=="string")return '<p>'+esc(t[3])+'</p><p class="note">Eine ausführlichere Anleitung folgt.</p>';
+    let s='<p>'+esc(x.how)+'</p>';
+    if(x.tipp)s+='<p class="tip">Tipp: '+esc(x.tipp)+'</p>';
+    const f=[];
+    if(x.verpassbar)f.push('<span class="flag warn">Verpassbar</span>');
+    if(x.unsicher)f.push('<span class="flag">Noch nicht sicher bestätigt</span>');
+    if(f.length)s+='<div class="flags">'+f.join("")+'</div>';
+    if(typeof x.quelle==="string"&&/^https:\/\//.test(x.quelle))s+='<a href="'+esc(x.quelle)+'" target="_blank" rel="noopener">Quelle</a>';
+    return s;
+  };
 
   /* st = null: Stand noch nicht da; sonst {abgleich, trophaeen:{Name:Datum}, eier:[ids], fehler?} */
   const render=st=>{
@@ -832,7 +860,7 @@ footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:g
         total++;count[t[1]]++;
         const e=earned[norm(t[0])];if(e){got++;gotHere++;}
         const flag=e?("Erhalten"+(typeof e==="string"&&fmtDay(e)?" "+fmtDay(e):"")):(t[2]?"Versteckt":"");
-        return '<li class="'+(e?'got':'')+'"><span class="medal m-'+t[1]+'" title="'+t[1]+'" aria-label="'+t[1]+'"></span><span class="tname">'+esc(t[0])+'</span><span class="tflag">'+esc(flag)+'</span><span class="tdesc">'+esc(t[3])+'</span></li>';
+        return '<li class="'+(e?'got':'')+'"><details data-t="'+esc(t[0])+'"'+(openT.has(t[0])?' open':'')+'><summary><span class="medal m-'+t[1]+'" title="'+t[1]+'" aria-label="'+t[1]+'"></span><span class="tname">'+esc(t[0])+'</span><span class="tflag">'+esc(flag)+'</span><span class="tdesc">'+esc(t[3])+'</span><span class="tmore">Wie geht das?</span></summary><div class="how">'+howHtml(t)+'</div></details></li>';
       }).join("");
       return '<div class="tgroup"><div class="subhead"><h3>'+esc(g.name)+'</h3><span class="note mono">'+(have?gotHere:"–")+' / '+g.items.length+'</span></div><ul class="tlist">'+lis+'</ul></div>';
     }).join("");
@@ -883,6 +911,10 @@ footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:g
     rb.classList.remove("arm");rb.textContent="Gelöscht";
     setTimeout(()=>{rb.textContent=rbText;},2000);
   });
+
+  /* Trophäen-Anleitungen: aufgeklappte Zeilen merken, Daten aus anleitungen.json */
+  document.addEventListener("toggle",ev=>{const d=ev.target;if(!(d instanceof HTMLDetailsElement)||!d.dataset.t)return;if(d.open)openT.add(d.dataset.t);else openT.delete(d.dataset.t);},true);
+  fetch("anleitungen.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{if(d&&typeof d==="object"){how=d;render(lastSt);}}).catch(()=>{});
 
   /* Reiter: Guide und Patchnotes */
   const route=()=>{
