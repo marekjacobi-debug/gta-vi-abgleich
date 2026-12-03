@@ -96,6 +96,23 @@ section{padding-block:clamp(40px,5vw,72px) 8px}
 .miss li{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
 .chip{font:700 13px/1 var(--f-cond);letter-spacing:.02em;border-radius:999px;padding:5px 10px;white-space:nowrap;background:var(--pink);color:var(--on-hot)}
 .misshead{display:flex;gap:8px;align-items:center;font-weight:600;margin:16px 0 8px}
+.ckl li{display:block}
+.ckl label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:32px}
+.ckl input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:2px 0 0;border:2px solid var(--grid);border-radius:6px;background:var(--card);display:grid;place-items:center;cursor:pointer}
+.ckl input::after{content:"";width:10px;height:6px;border-left:3px solid var(--on-hot);border-bottom:3px solid var(--on-hot);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.ckl input:checked{background:var(--pink);border-color:var(--pink);box-shadow:0 0 10px rgba(255,61,139,.6)}
+.ckl input:checked::after{opacity:1}
+.ckl input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ckl li.done b{text-decoration:line-through;text-decoration-color:var(--pink);opacity:.7}
+.cnt{margin-left:auto;font:600 14px/1 var(--f-cond);color:var(--muted);white-space:nowrap}
+.savenote{font-size:13px;color:var(--muted)}
+.saverow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.eggfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tick{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--pink);background:transparent;color:var(--pink);font:700 15px/1 var(--f-cond);cursor:pointer}
+.tick[aria-pressed="true"]{background:var(--pink);color:var(--on-hot)}
+.ghost{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--grid);background:transparent;color:var(--muted);font:600 14px/1 var(--f-cond);cursor:pointer}
+.ghost.arm{border-color:var(--pink);color:var(--pink)}
+.tick:focus-visible,.ghost:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 details.past{margin-top:14px}
 details.past summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:32px}
 
@@ -263,38 +280,13 @@ footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:g
         <div class="stack">
           <div>
             <h3>Verpassbar</h3>
-            <p class="note">Nach GTA6 Pocket (21 Dinge, Stand 24.11.). Kapitel 1 und 2 sind unten eingeklappt.</p>
-            <p class="misshead"><span class="chip">Kap. 3</span> vor dem Kapitelende</p>
-            <ul class="miss">
-              <li>Race Against Yago <span class="muted">– zeitbegrenzt, nach „Bumper to Bumper“ in Salton</span></li>
-              <li>Pick up Shayna <span class="muted">– nur Lucia, Kapitel 3 oder 4, solange die Sanduhr da ist</span></li>
-              <li>No Paws Clause <span class="muted">– nachts den Mann im Tierkostüm vom Mirimar Drive mitnehmen</span></li>
-              <li>Dubious Provenance 2 und 3 <span class="muted">– Halifax die Statue geben oder ihn anrufen</span></li>
-              <li>Montys 1992 <span class="muted">– in „The Missing Link“ nach der Prügelei zurück in den Fotoraum</span></li>
-              <li>Boobies rote Tasche <span class="muted">– in „Bricked Up“, im ersten Raum der Venture Apartments</span></li>
-              <li>Vanessas pinker Growler <span class="muted">– Garage La Perle, Code 92665, vor „The Cartel Heist“</span></li>
-              <li>2 Magazine und Bücher <span class="muted">– in den Bayside Apartments</span></li>
-            </ul>
-            <p class="misshead"><span class="chip">Kap. 4</span> vor „Power Play“</p>
-            <ul class="miss">
-              <li>Bad Driver! <span class="muted">– Felipe finden: 20.000 $ oder sein Auto</span></li>
-            </ul>
+            <p class="note">Nach GTA6 Pocket (21 Dinge, Stand 24.11.). Hak ab, was du erledigt hast.</p>
+            <div id="miss"></div>
             <details class="past">
               <summary>Kapitel 1 und 2</summary>
-              <p class="misshead"><span class="chip">Kap. 1</span> vor „Tourist Trap“</p>
-              <ul class="miss">
-                <li>Get Shirley's Rum · Steal the Scooter · Find the Lost Drugs</li>
-                <li>Meditation mit Lucia in Jasons Haus <span class="muted">– nach „Down to Earth“</span></li>
-                <li>Ring the Bell! <span class="muted">– Cals Shirt und Cap im Rusty Anchor</span></li>
-                <li>Lucias Halskette, Jacke und Sonnenbrille</li>
-                <li>Reparaturen an Jasons Haus · Donnies .38 und Sonnenbrille</li>
-                <li>5 Magazine und Bücher in Jasons Haus</li>
-              </ul>
-              <p class="misshead"><span class="chip">Kap. 2</span> vor „Checking Out“</p>
-              <ul class="miss">
-                <li>Victor Maravillas Sammelkarte · Wymans Auto · 2 Magazine im Starlet Motel</li>
-              </ul>
+              <div id="miss-past"></div>
             </details>
+            <div class="saverow"><p class="savenote"></p><button type="button" class="ghost" id="reset">Alle Haken auf diesem Gerät löschen</button></div>
           </div>
           <div>
             <h3>Strangers &amp; Freaks</h3>
@@ -354,6 +346,8 @@ footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:g
         <h2>Easter Eggs</h2>
         <p>Nach knapp einer Woche sind über 30 Funde gemeldet, 16 davon von mehreren Seiten. Rockstar bestätigt keine. Was im Spielstand schon gefunden ist, trägt einen Stempel.</p>
         <p class="tally"><b id="egg-count">–</b><span>von <span id="egg-total">26</span> gefunden</span></p>
+        <p class="note">Fest markiert ist, was der Abend-Abgleich kennt. Weitere Funde hakst du direkt hier auf der Karte ab.</p>
+        <p class="savenote"></p>
       </div>
 
       <div class="subhead"><h3>Von mehreren Quellen gemeldet</h3></div>
@@ -615,24 +609,74 @@ footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:g
   const fmtDay=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?(m[3]+"."+m[2]+"."):"";};
   const note=text=>{const n=$("livenote");if(text){n.textContent=text;n.hidden=false;}else{n.hidden=true;n.textContent="";}};
 
+  /* Abhaken: dieser Browser merkt sich die Haken */
+  const KEY="gta6-abhaken-v1";
+  let saveOk=true;
+  const local=(()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return new Set(Array.isArray(v)?v.filter(x=>typeof x==="string"):[]);}catch(e){saveOk=false;return new Set();}})();
+  const showSave=()=>{const t=saveOk?"Deine Haken speichert dieser Browser. Auf anderen Geräten siehst du sie nicht.":"Dieser Browser erlaubt kein Speichern, zum Beispiel im privaten Fenster. Deine Haken gehen beim Neuladen verloren.";document.querySelectorAll(".savenote").forEach(n=>{n.textContent=t;});};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...local]));saveOk=true;}catch(e){saveOk=false;}showSave();};
+
+  const missNow=[
+    {k:"3",when:"vor dem Kapitelende",items:[
+      {id:"m3-yago",t:"Race Against Yago",d:"zeitbegrenzt, nach „Bumper to Bumper“ in Salton"},
+      {id:"m3-shayna",t:"Pick up Shayna",d:"nur Lucia, Kapitel 3 oder 4, solange die Sanduhr da ist"},
+      {id:"m3-paws",t:"No Paws Clause",d:"nachts den Mann im Tierkostüm vom Mirimar Drive mitnehmen"},
+      {id:"m3-provenance",t:"Dubious Provenance 2 und 3",d:"Halifax die Statue geben oder ihn anrufen"},
+      {id:"m3-monty",t:"Montys 1992",d:"in „The Missing Link“ nach der Prügelei zurück in den Fotoraum"},
+      {id:"m3-boobie",t:"Boobies rote Tasche",d:"in „Bricked Up“, im ersten Raum der Venture Apartments"},
+      {id:"m3-growler",t:"Vanessas pinker Growler",d:"Garage La Perle, Code 92665, vor „The Cartel Heist“"},
+      {id:"m3-magazine",t:"2 Magazine und Bücher",d:"in den Bayside Apartments"}
+    ]},
+    {k:"4",when:"vor „Power Play“",items:[
+      {id:"m4-felipe",t:"Bad Driver!",d:"Felipe finden: 20.000 $ oder sein Auto"}
+    ]}
+  ];
+  const missPast=[
+    {k:"1",when:"vor „Tourist Trap“",items:[
+      {id:"m1-rum",t:"Get Shirley's Rum",d:""},
+      {id:"m1-scooter",t:"Steal the Scooter",d:""},
+      {id:"m1-drugs",t:"Find the Lost Drugs",d:"alle 4 Gebiete absuchen"},
+      {id:"m1-meditation",t:"Meditation mit Lucia",d:"in Jasons Haus, nach „Down to Earth“"},
+      {id:"m1-bell",t:"Ring the Bell!",d:"Cals Shirt und Cap im Rusty Anchor"},
+      {id:"m1-kette",t:"Lucias Halskette",d:"475 $, nach „Feng Shui“ kaufen"},
+      {id:"m1-jacke",t:"Lucias Jacke von Andy",d:"bevor du Lucia aus dem Gefängnis abholst"},
+      {id:"m1-brille",t:"Lucias Sonnenbrille",d:"in „Day Release“ auf dem Mitteldeck der Jacht"},
+      {id:"m1-haus",t:"Reparaturen an Jasons Haus",d:"nach „Gone Fishing“"},
+      {id:"m1-donnie",t:"Donnies .38 und Sonnenbrille",d:"in „Don Gone“"},
+      {id:"m1-magazine",t:"5 Magazine und Bücher",d:"in Jasons Haus"}
+    ]},
+    {k:"2",when:"vor „Checking Out“",items:[
+      {id:"m2-karte",t:"Victor Maravillas Sammelkarte",d:"Kühlschrank im Starlet Motel"},
+      {id:"m2-wyman",t:"Wymans Auto",d:"als Lucia den Dominator aufheulen lassen"},
+      {id:"m2-magazine",t:"2 Magazine und Bücher",d:"im Starlet Motel"}
+    ]}
+  ];
+  const missItem=it=>{const on=local.has(it.id);return '<li class="'+(on?'done':'')+'"><label><input type="checkbox" data-id="'+it.id+'"'+(on?' checked':'')+'><span><b>'+esc(it.t)+'</b>'+(it.d?' <span class="muted">– '+esc(it.d)+'</span>':'')+'</span></label></li>';};
+  const missGroup=g=>'<p class="misshead"><span class="chip">Kap. '+g.k+'</span> '+esc(g.when)+' <span class="cnt" id="cnt-'+g.k+'"></span></p><ul class="miss ckl">'+g.items.map(missItem).join("")+'</ul>';
+  const countMiss=()=>{missNow.concat(missPast).forEach(g=>{const n=g.items.filter(it=>local.has(it.id)).length;$("cnt-"+g.k).textContent=n+" / "+g.items.length+" erledigt";});};
+  const paintMiss=()=>{$("miss").innerHTML=missNow.map(missGroup).join("");$("miss-past").innerHTML=missPast.map(missGroup).join("");countMiss();};
+  let lastSt=null;
+
   /* st = null: Stand noch nicht da; sonst {abgleich, trophaeen:{Name:Datum}, eier:[ids], fehler?} */
   const render=st=>{
+    lastSt=st;
     const have=!!st;
     const found={};((st&&st.eier)||[]).forEach(id=>{found[id]=true;});
     const earned={};const tr=(st&&st.trophaeen)||{};
     Object.keys(tr).forEach(k=>{earned[norm(k)]=tr[k]||true;});
 
     const egg=(e,src)=>{
-      const f=!!found[e.id];
-      const stamp=have?('<span class="stamp'+(f?'':' todo')+'">'+(f?'Gefunden':'Offen')+'</span>'):'';
-      return '<article class="egg'+(f?' found':'')+'">'+stamp+'<h4>'+esc(e.t)+'</h4><span class="pin">'+pin+esc(e.p)+'</span><p>'+esc(e.d)+'</p>'+(src?'<span class="src">'+src+'</span>':'')+'</article>';
+      const f=!!found[e.id];const mine=!f&&local.has(e.id);const on=f||mine;
+      const stamp=(have||mine)?('<span class="stamp'+(on?'':' todo')+'">'+(on?'Gefunden':'Offen')+'</span>'):'';
+      const act=f?'<span class="src">Aus dem Abgleich</span>':'<button type="button" class="tick" id="egg-'+e.id+'" data-egg="'+e.id+'" aria-pressed="'+mine+'">'+(mine?'Haken entfernen':'Als gefunden abhaken')+'</button>';
+      return '<article class="egg'+(on?' found':'')+'">'+stamp+'<h4>'+esc(e.t)+'</h4><span class="pin">'+pin+esc(e.p)+'</span><p>'+esc(e.d)+'</p><div class="eggfoot">'+(src?'<span class="src">'+src+'</span>':'<span></span>')+act+'</div></article>';
     };
     $("eggs-multi").innerHTML=multi.map(e=>egg(e,"Mehrere Quellen")).join("");
     $("eggs-single").innerHTML=single.map(e=>egg(e,"Eine Quelle")).join("");
     $("eggs-cards").innerHTML=cards.map(e=>egg(e,"")).join("");
     const all=multi.concat(single);
     $("egg-total").textContent=all.length;
-    $("egg-count").textContent=have?all.filter(e=>found[e.id]).length:"–";
+    $("egg-count").textContent=(have||local.size)?all.filter(e=>found[e.id]||local.has(e.id)).length:"–";
 
     const count={Platin:0,Gold:0,Silber:0,Bronze:0};let got=0,total=0;
     $("tgroups").innerHTML=groups.map(g=>{
@@ -661,6 +705,37 @@ footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:g
   };
 
   render(null);
+  paintMiss();
+  showSave();
+  document.addEventListener("change",ev=>{
+    const i=ev.target;
+    if(!(i instanceof HTMLInputElement)||!i.dataset.id)return;
+    if(i.checked)local.add(i.dataset.id);else local.delete(i.dataset.id);
+    save();
+    i.closest("li").classList.toggle("done",i.checked);
+    countMiss();
+  });
+  document.addEventListener("click",ev=>{
+    const b=ev.target.closest("button[data-egg]");
+    if(!b)return;
+    const id=b.dataset.egg;
+    if(local.has(id))local.delete(id);else local.add(id);
+    save();
+    render(lastSt);
+    const nb=$("egg-"+id);if(nb)nb.focus();
+  });
+  const rb=$("reset");let armT=0;
+  const rbText="Alle Haken auf diesem Gerät löschen";
+  rb.addEventListener("click",()=>{
+    if(!rb.classList.contains("arm")){
+      rb.classList.add("arm");rb.textContent="Wirklich löschen? Nochmal tippen";
+      clearTimeout(armT);armT=setTimeout(()=>{rb.classList.remove("arm");rb.textContent=rbText;},4000);
+      return;
+    }
+    clearTimeout(armT);local.clear();save();paintMiss();render(lastSt);
+    rb.classList.remove("arm");rb.textContent="Gelöscht";
+    setTimeout(()=>{rb.textContent=rbText;},2000);
+  });
 
   /* Spielstand aus stand.json (wird jeden Abend aktualisiert) */
   fetch("stand.json",{cache:"no-store"})
