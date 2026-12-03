@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GTA VI Spielguide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Yellowtail&display=swap">
+<style>
+/* VOICE occasion: ein Fan-Poster, laut im Kopf, ruhig und lesbar darunter
+   IDEA eine Ansichtskarte aus Leonida bei Sonnenuntergang, die zum Spielbegleiter wird
+   PICTURE Skyline von Vice City vor gestreifter Sonne, Wasser mit Spiegelungen, Palmen im Vordergrund
+   COLOUR Nacht-Violett als Grund, Sonnenuntergang Pink-Orange-Gold, Türkis für Wasser und Links
+   TYPE Anton für Plakat-Überschriften, Yellowtail nur für den Postkartengruß, Barlow für Text
+   LAYOUT oben Gruß und Titel im ruhigen Himmel, darunter die Szene über volle Breite, dann Schilderband; Handy: alles gestapelt */
+:root{color-scheme:dark;
+  --bg:#12081F; --band:#1A0D2B; --card:#22123A; --card2:#2C1849; --line:#3D2560; --grid:#4A2F6E;
+  --ink:#FFF3EA; --muted:#C9B4D4; --pink:#FF3D8B; --orange:#FF8A3D; --gold:#FFD166; --cyan:#3FE0E6;
+  --pink-soft:rgba(255,61,139,.15); --on-hot:#1A0612;
+  --bronze:#D08A55; --silver:#C9D3DA; --goldm:#F2C84B; --plat:#9EC1F0;
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-script:"Yellowtail","Brush Script MT",cursive;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+p{margin:0}
+h1,h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1;text-wrap:balance;margin:0}
+h3{font:700 24px/1.1 var(--f-cond);color:var(--gold);margin:0 0 12px;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.mono{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Kopf: Himmel, Szene, Schilderband */
+.hero{background:linear-gradient(180deg,#12081F 0%,#2A0F45 55%,#4A1458 100%)}
+.hero .wrap{padding-block:clamp(28px,4vw,56px) clamp(18px,2vw,28px);display:grid;gap:16px}
+.greet{font:clamp(30px,4vw,44px)/1 var(--f-script);color:var(--cyan);transform:rotate(-3deg);transform-origin:left;width:max-content;max-width:100%;text-shadow:0 0 18px rgba(63,224,230,.35)}
+.hero h1{font-size:clamp(50px,8.4vw,108px);max-width:14ch;background:linear-gradient(90deg,var(--gold) 0%,var(--orange) 45%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:60ch;color:#F3E3F0}
+.foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(90deg,var(--orange),var(--pink));color:var(--on-hot);font:700 17px/1 var(--f-cond);letter-spacing:.02em;text-decoration:none;padding:12px 20px;border-radius:999px;box-shadow:0 0 22px rgba(255,61,139,.35)}
+.btn:hover{filter:brightness(1.08)}
+.stand{font-size:15px;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--grid);flex:none}
+.live.ok::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.live.warn::before{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.livenote{font-size:15px;border-left:3px solid var(--pink);padding:6px 0 6px 12px;max-width:70ch}
+.scene{position:relative;height:clamp(210px,27vw,390px);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ref{animation:shimmer 4.5s ease-in-out infinite}
+.ref:nth-child(2n){animation-delay:-2.2s}
+@keyframes shimmer{0%,100%{opacity:.9}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ref{animation:none}}
+.strip{background:var(--band);border-top:2px solid var(--pink);border-bottom:1px solid var(--line)}
+.strip .wrap{padding-block:18px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.signs{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.signs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px 8px;min-width:118px}
+.signs b{display:block;font:400 34px/1 var(--f-display);color:var(--gold);white-space:nowrap}
+.signs span{font:600 14px/1.3 var(--f-cond);color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{display:inline-flex;align-items:center;min-height:40px;font:600 16px/1 var(--f-cond);color:var(--ink);text-decoration:none;border:1px solid var(--grid);background:var(--card);padding:8px 14px;border-radius:999px}
+nav.toc a:hover{border-color:var(--pink);color:var(--pink)}
+
+/* Abschnitte */
+section{padding-block:clamp(40px,5vw,72px) 8px}
+.head{display:grid;gap:12px;margin-bottom:28px}
+.head h2{font-size:clamp(38px,5.2vw,60px);color:var(--ink);text-shadow:0 0 22px rgba(255,61,139,.45)}
+.head p{max-width:66ch;font-size:17px}
+.note{font-size:14px;color:var(--muted);max-width:70ch}
+.open{display:flex;gap:10px;align-items:baseline;font-size:15px;max-width:70ch}
+.open b{font:700 13px/1 var(--f-cond);color:var(--pink);border:1.5px solid var(--pink);border-radius:4px;padding:4px 7px;flex:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.stack{display:grid;gap:22px}
+
+/* Route der Kapitel */
+.route{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:27px;border-top:4px dashed var(--gold);opacity:.7}
+.stop{position:relative;display:grid;gap:6px;justify-items:start}
+.shield{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold),var(--orange) 55%,var(--pink));color:var(--on-hot);display:grid;place-items:center;font:400 30px/1 var(--f-display);box-shadow:0 0 0 6px var(--bg),0 0 22px rgba(255,138,61,.55)}
+.stop h3{font-size:22px;color:var(--ink);margin:8px 0 0}
+.stop .area{font-size:15px;color:var(--cyan)}
+.stop .count{font-size:14px;color:var(--muted)}
+.route-note{margin:-12px 0 34px}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.rules li{padding-left:20px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.miss{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.miss li{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
+.chip{font:700 13px/1 var(--f-cond);letter-spacing:.02em;border-radius:999px;padding:5px 10px;white-space:nowrap;background:var(--pink);color:var(--on-hot)}
+.misshead{display:flex;gap:8px;align-items:center;font-weight:600;margin:16px 0 8px}
+details.past{margin-top:14px}
+details.past summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:32px}
+
+/* Geld-Skala */
+.ladder{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px 12px;margin-bottom:12px}
+.lrow{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:8px 22px;align-items:center;padding-block:11px;border-top:1px solid var(--line)}
+.lrow:first-child{border-top:0}
+.lhead{display:grid;gap:3px}
+.ltitle{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+.lunlock{font-size:14px;color:var(--muted)}
+.lval{font:700 15px/1.2 var(--f-cond);color:var(--gold)}
+.track{position:relative;height:22px;border-radius:6px;background:var(--card2)}
+.grid-line{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.dot{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;background:var(--pink);transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--card),0 0 12px var(--pink)}
+.bar{position:absolute;top:50%;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--orange),var(--pink));transform:translateY(-50%);box-shadow:0 0 10px rgba(255,61,139,.5)}
+.tail{position:absolute;top:50%;height:4px;transform:translateY(-50%);border-radius:2px}
+.tail.up{background:linear-gradient(90deg,var(--pink),transparent)}
+.tail.down{background:linear-gradient(270deg,var(--pink),transparent)}
+.axis{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%);font:600 13px/1 var(--f-cond);color:var(--muted);white-space:nowrap}
+.lrow.axisrow{border-top:0;padding-block:0 4px}
+
+/* Easter Eggs */
+.tally{display:flex;align-items:baseline;gap:10px}
+.tally b{font:400 52px/1 var(--f-display);color:var(--pink);text-shadow:0 0 18px rgba(255,61,139,.5)}
+.subhead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.subhead h3{margin:0}
+.eggs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:30px}
+.egg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start;position:relative}
+.egg.found{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 24px rgba(255,61,139,.25)}
+.egg h4{margin:0;font:700 19px/1.2 var(--f-cond);color:var(--ink);padding-right:88px}
+.egg .pin{display:flex;gap:6px;align-items:flex-start;font-size:15px;font-weight:600;color:var(--cyan)}
+.egg .pin svg{flex:none;margin-top:4px}
+.egg p{font-size:15px;color:#EADCEB}
+.egg .src{justify-self:start;font-size:13px;color:var(--muted)}
+.stamp{position:absolute;top:14px;right:14px;font:400 14px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--pink);border:2px solid var(--pink);border-radius:4px;padding:5px 7px 4px;transform:rotate(-5deg);text-shadow:0 0 8px rgba(255,61,139,.6)}
+.stamp.todo{color:var(--muted);border-color:var(--grid);transform:none;font:600 13px/1 var(--f-cond);letter-spacing:.02em;text-shadow:none;text-transform:none}
+
+/* Trophäen */
+.progress{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;gap:14px;margin-bottom:30px}
+.prog-top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.prog-top b{font:400 56px/1 var(--f-display);color:var(--gold)}
+.meter{height:14px;border-radius:7px;background:var(--card2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink));border-radius:7px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.medal{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;vertical-align:-1px}
+.m-Bronze{background:var(--bronze)} .m-Silber{background:var(--silver)} .m-Gold{background:var(--goldm)} .m-Platin{background:var(--plat)}
+.tgroup{margin-bottom:30px}
+.tlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px 18px}
+.tlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:10px 12px;border-radius:10px;border:1px solid transparent}
+.tlist li .medal{margin-top:6px}
+.tname{font:700 17px/1.25 var(--f-cond)}
+.tdesc{grid-column:2;font-size:14px;color:var(--muted)}
+.tflag{font:600 13px/1.3 var(--f-cond);color:var(--muted);white-space:nowrap}
+.tlist li.got{background:var(--pink-soft);border-color:rgba(255,61,139,.45)}
+.tlist li.got .tflag{color:var(--pink)}
+
+/* Quellen und Fuß */
+.sources{columns:2 290px;column-gap:32px;padding-left:18px;margin:0}
+.sources li{margin-bottom:6px;break-inside:avoid}
+footer{margin-top:60px;background:var(--band);border-top:2px solid var(--pink)}
+footer .wrap{padding-block:26px 44px;font-size:14px;color:var(--muted);display:grid;gap:6px}
+
+@media (max-width:820px){
+  .route{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:4px}
+  .route::before{left:31px;right:auto;top:20px;bottom:20px;border-top:0;border-left:4px dashed var(--gold)}
+  .stop{grid-template-columns:58px minmax(0,1fr);column-gap:16px;align-items:center}
+  .stop .shield{grid-row:span 3}
+  .stop h3{margin:0}
+  .route-note{margin-top:0}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .lrow{grid-template-columns:minmax(0,1fr)}
+  .lrow.axisrow .lhead{display:none}
+}
+@media (max-width:600px){
+  .strip .wrap{display:grid}
+  .signs li{min-width:0;flex:1 1 calc(50% - 10px)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="greet">Grüße aus Leonida</p>
+    <h1>Story, Geld &amp; Easter Eggs</h1>
+    <p class="lead">GTA VI ist seit dem 19. November 2026 für PS5 und Xbox Series X|S erhältlich. Hier steht, wie du gut durch die fünf Kapitel kommst, wo in Leonida das Geld liegt und welche Geheimnisse bisher gefunden wurden.</p>
+    <div class="foot">
+      <p class="stand live" id="stand-hero">Letzter Abgleich wird geladen …</p>
+    </div>
+    <p class="livenote" id="livenote" hidden></p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4A1458"/><stop offset=".42" stop-color="#9C2271"/><stop offset=".78" stop-color="#F2545B"/><stop offset="1" stop-color="#FFB347"/>
+        </linearGradient>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFE38A"/><stop offset=".55" stop-color="#FF9A3D"/><stop offset="1" stop-color="#FF3D8B"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5A1B5E"/><stop offset=".55" stop-color="#2A0F45"/><stop offset="1" stop-color="#12081F"/>
+        </linearGradient>
+        <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#FF3D8B" stop-opacity="0"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FF3D8B" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="cut"><rect x="0" y="0" width="1600" height="420" fill="#fff"/><g id="stripes" fill="#000"></g></mask>
+        <path id="fr" d="M0 0 C34 -38 92 -44 140 -6 C102 -24 44 -20 0 0 Z"/>
+      </defs>
+      <rect width="1600" height="300" fill="url(#sky)"/>
+      <g id="stars" fill="#FFE9F5"></g>
+      <circle cx="800" cy="262" r="128" fill="url(#sun)" mask="url(#cut)"/>
+      <g id="city" fill="#2A0E3A"></g>
+      <g id="lights" fill="#FFD166" opacity=".85"></g>
+      <rect y="300" width="1600" height="120" fill="url(#sea)"/>
+      <g id="refl"></g>
+      <rect y="398" width="1600" height="22" fill="#14061F"/>
+      <g id="palms" fill="#14061F" stroke="#14061F"></g>
+    </svg>
+  </div>
+  <div class="strip">
+    <div class="wrap">
+      <ul class="signs" aria-label="Eckdaten">
+        <li><b>5</b><span>Kapitel</span></li>
+        <li><b>91</b><span>Pflichtmissionen</span></li>
+        <li><b>60–80</b><span>Stunden Story</span></li>
+        <li><b id="sign-t">– / 55</b><span>Trophäen</span></li>
+      </ul>
+      <nav class="toc" aria-label="Abschnitte">
+        <a href="#story">Story</a>
+        <a href="#geld">Geld</a>
+        <a href="#easter-eggs">Easter Eggs</a>
+        <a href="#trophaeen">Trophäen</a>
+        <a href="#quellen">Quellen</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="story">
+    <div class="wrap">
+      <div class="head">
+        <h2>Story</h2>
+        <p>Spiel die Kapitel der Reihe nach und erledige zeitbegrenzte Nebenmissionen sofort, sonst sind sie weg. Die Reihenfolge einzelner Missionen kann leicht schwanken, die Kapitel bleiben gleich.</p>
+      </div>
+
+      <ol class="route" id="route"></ol>
+      <p class="note route-note">Zahlen nach Game Rant. GTABase zählt kürzere Story-Aufgaben einzeln und kommt auf 107 Haupt- und 27 Nebenmissionen.</p>
+
+      <div class="cols">
+        <div>
+          <h3>Regeln, die Fortschritt retten</h3>
+          <ul class="rules">
+            <li><b>Manuell speichern</b> am Anfang und am Ende jedes Kapitels. Es gibt 15 Speicherplätze, aber nur einen Autosave. Missionen lassen sich nicht wiederholen.</li>
+            <li><b>Sanduhr-Symbol</b> auf der Karte heißt: zeitbegrenzt. Sofort machen, sonst verfallen sie.</li>
+            <li><b>Geldziele bremsen die Story.</b> Manche Missionen gehen erst weiter, wenn du genug Geld hast oder ein Anruf kommt.</li>
+            <li><b>Keine Mission da?</b> Das rosa Buch-Symbol zeigt offene Hauptmissionen. Sonst andere Aufträge machen oder schlafen.</li>
+            <li><b>Ab Kapitel 3</b> wechselst du frei zwischen Jason und Lucia. Einige Missionen gibt es nur für eine der beiden Figuren.</li>
+            <li><b>Erledigtes nachschauen:</b> Pause → Fortschritt → Story-Rückblick.</li>
+            <li><b>Kriminalprofil im Blick behalten.</b> Laut einer Quelle lässt sich ein Profil jenseits von „Psycho“ nicht mehr zurückdrehen.</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <div>
+            <h3>Verpassbar</h3>
+            <p class="note">Nach GTA6 Pocket (21 Dinge, Stand 24.11.). Kapitel 1 und 2 sind unten eingeklappt.</p>
+            <p class="misshead"><span class="chip">Kap. 3</span> vor dem Kapitelende</p>
+            <ul class="miss">
+              <li>Race Against Yago <span class="muted">– zeitbegrenzt, nach „Bumper to Bumper“ in Salton</span></li>
+              <li>Pick up Shayna <span class="muted">– nur Lucia, Kapitel 3 oder 4, solange die Sanduhr da ist</span></li>
+              <li>No Paws Clause <span class="muted">– nachts den Mann im Tierkostüm vom Mirimar Drive mitnehmen</span></li>
+              <li>Dubious Provenance 2 und 3 <span class="muted">– Halifax die Statue geben oder ihn anrufen</span></li>
+              <li>Montys 1992 <span class="muted">– in „The Missing Link“ nach der Prügelei zurück in den Fotoraum</span></li>
+              <li>Boobies rote Tasche <span class="muted">– in „Bricked Up“, im ersten Raum der Venture Apartments</span></li>
+              <li>Vanessas pinker Growler <span class="muted">– Garage La Perle, Code 92665, vor „The Cartel Heist“</span></li>
+              <li>2 Magazine und Bücher <span class="muted">– in den Bayside Apartments</span></li>
+            </ul>
+            <p class="misshead"><span class="chip">Kap. 4</span> vor „Power Play“</p>
+            <ul class="miss">
+              <li>Bad Driver! <span class="muted">– Felipe finden: 20.000 $ oder sein Auto</span></li>
+            </ul>
+            <details class="past">
+              <summary>Kapitel 1 und 2</summary>
+              <p class="misshead"><span class="chip">Kap. 1</span> vor „Tourist Trap“</p>
+              <ul class="miss">
+                <li>Get Shirley's Rum · Steal the Scooter · Find the Lost Drugs</li>
+                <li>Meditation mit Lucia in Jasons Haus <span class="muted">– nach „Down to Earth“</span></li>
+                <li>Ring the Bell! <span class="muted">– Cals Shirt und Cap im Rusty Anchor</span></li>
+                <li>Lucias Halskette, Jacke und Sonnenbrille</li>
+                <li>Reparaturen an Jasons Haus · Donnies .38 und Sonnenbrille</li>
+                <li>5 Magazine und Bücher in Jasons Haus</li>
+              </ul>
+              <p class="misshead"><span class="chip">Kap. 2</span> vor „Checking Out“</p>
+              <ul class="miss">
+                <li>Victor Maravillas Sammelkarte · Wymans Auto · 2 Magazine im Starlet Motel</li>
+              </ul>
+            </details>
+          </div>
+          <div>
+            <h3>Strangers &amp; Freaks</h3>
+            <p>Die meisten Nebengeschichten bleiben nach dem Ende spielbar. Kirks Aushänge hängen ab Kapitel 1, Kirk selbst sitzt in Skeeter's Bar in Hamlet. Für die Silber-Trophäe zählen laut PowerPyx unter anderem Kirk, Kyle, Yago, Pilot Pete, Dr. Merle und Freddie, nicht aber Moses, Tyrone, Yasmani, Andy, Billy und Eddie.</p>
+          </div>
+          <div>
+            <h3>Enden</h3>
+            <p>Es gibt mehrere Enden: Drei sind bestätigt, Rockstar spricht von deutlich mehr als zwei, Guides nennen vier bis acht. Entschieden wird kurz vor Schluss der letzten Mission „The End of the Road“.</p>
+            <ul class="rules" style="margin-top:12px">
+              <li><b>Vorher speichern:</b> vor „Protective Custody“ und vor „The End of the Road“, jeweils in einem eigenen Slot.</li>
+              <li><b>Umstritten:</b> Ob die Beziehung zu Lucia, die Family Savings (2 Mio. $) und das Kriminalprofil das Ende beeinflussen.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="geld">
+    <div class="wrap">
+      <div class="head">
+        <h2>Geld</h2>
+        <p>Das große Geld kommt erst am Ende von Kapitel 4: Ein Banktresor bringt bis zu 205.000 $ in etwa 5 Minuten. Bis dahin lohnt sich Farmen kaum. Spiel die Story und nimm jede Methode mit, sobald sie freigeschaltet ist.</p>
+      </div>
+
+      <div class="ladder" id="ladder" role="table" aria-label="Geldquellen nach Kapitel, Auszahlung auf logarithmischer Skala"></div>
+      <p class="note">Punkt = einzelner Betrag, Balken = Spanne, auslaufende Linie = „ab“ oder „bis“. Logarithmische Skala, Beträge von Spielern gemeldet. Ohne feste Beträge in den Guides: Gang Operations (39 Orte) und Rennen (40 Orte), beide ab Kapitel 1.</p>
+
+      <div class="cols" style="margin-top:36px">
+        <div>
+          <h3>So verlierst du nichts</h3>
+          <ul class="rules">
+            <li><b>Kapitel 1 nicht farmen.</b> Am Ende von Kapitel 1 sind Bargeld und Girokonto weg; nur bis zu 5.000 $ aus den Family Savings kommen mit.</li>
+            <li><b>Vor riskanten Jobs am Geldautomaten einzahlen.</b> Bei Tod oder Festnahme sind Bargeld, geliehene Waffen und meist die Beute weg.</li>
+            <li><b>Beute erst beim Hehler verkaufen.</b> Schmuck und gestohlene Autos werden erst dort zu Geld.</li>
+            <li><b>Moses nimmt nur Autos von weiter weg.</b> Straßen in Port Gellhorn funktionieren.</li>
+            <li><b>Beim Juwelier</b> den Tresor im Hinterzimmer mitnehmen.</li>
+            <li><b>Banktresor heißt sofort 4 Sterne.</b> Ein schnelles Motorrad mitnehmen und nach der Flucht das Fahrzeug wechseln.</li>
+            <li><b>Family Savings sind eine Einbahnstraße.</b> Eingezahltes kannst du nicht abheben, dafür steigt dein Konto-Limit. Ganz voll („Save for the Future“) sind sie bei 2 Millionen $.</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <div>
+            <h3>Gut zu wissen</h3>
+            <p>Häuser und Wohnungen kannst du nicht kaufen, nur Garagen: 8 Stück für zusammen etwa 160.000 $, kaufbar ab „Daily Driver“ in Kapitel 2. Geschäfte mit Nebeneinnahmen gibt es bisher nicht.</p>
+          </div>
+          <p>Einen Geld-Cheat (250.000 $ nach dem Ende) nennt nur eine Quelle. Cheats sperren Trophäen und Speichern für die laufende Sitzung.</p>
+          <p class="open"><b>Offen</b> Eine Börse wie mit Lesters Aufträgen in GTA V ist auch nach einer Woche nicht bestätigt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="easter-eggs">
+    <div class="wrap">
+      <div class="head">
+        <h2>Easter Eggs</h2>
+        <p>Nach knapp einer Woche sind über 30 Funde gemeldet, 16 davon von mehreren Seiten. Rockstar bestätigt keine. Was im Spielstand schon gefunden ist, trägt einen Stempel.</p>
+        <p class="tally"><b id="egg-count">–</b><span>von <span id="egg-total">26</span> gefunden</span></p>
+      </div>
+
+      <div class="subhead"><h3>Von mehreren Quellen gemeldet</h3></div>
+      <div class="eggs" id="eggs-multi"></div>
+
+      <div class="subhead"><h3>Bisher nur eine Quelle</h3><span class="note">Mit Vorsicht genießen</span></div>
+      <div class="eggs" id="eggs-single"></div>
+
+      <div class="subhead"><h3>Sammelkarten</h3></div>
+      <div class="eggs" id="eggs-cards"></div>
+
+      <p class="open"><b>Offen</b> Wie viele Easter Eggs und versteckte Trophäen es insgesamt gibt, weiß noch niemand.</p>
+    </div>
+  </section>
+
+  <section id="trophaeen">
+    <div class="wrap">
+      <div class="head">
+        <h2>Trophäen</h2>
+        <p>Der Spielstand kommt jeden Abend von PSN. Cheats sperren Trophäen, also erst nach der Platin benutzen.</p>
+      </div>
+
+      <div class="progress">
+        <div class="prog-top">
+          <p><b class="mono" id="t-got">–</b> <span class="muted">von <span id="t-all">55</span> Trophäen · <span id="t-pct">–</span> %</span></p>
+          <p class="stand" id="stand-t">Letzter Abgleich wird geladen …</p>
+        </div>
+        <div class="meter" role="img" id="meter" aria-label="Trophäenstand wird geladen"><i id="t-bar"></i></div>
+        <p class="legend" id="legend"></p>
+      </div>
+
+      <div id="tgroups"></div>
+    </div>
+  </section>
+
+  <section id="quellen">
+    <div class="wrap">
+      <div class="head">
+        <h2>Quellen</h2>
+        <p class="note">Gelesen am 20.11.2026 und, für die Nachrecherche, am 25.11.2026.</p>
+      </div>
+      <ul class="sources">
+        <li><a href="https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/" target="_blank" rel="noopener">PowerPyx – Komplettlösung aller Missionen</a></li>
+        <li><a href="https://gamerant.com/gta-6-main-story-missions-chapters-list/" target="_blank" rel="noopener">Game Rant – Hauptmissionen und Kapitel</a></li>
+        <li><a href="https://www.gtabase.com/gta-6/missions/" target="_blank" rel="noopener">GTABase – Missionsliste</a></li>
+        <li><a href="https://gta6pocket.com/en/missables/" target="_blank" rel="noopener">GTA6 Pocket – Verpassbares</a></li>
+        <li><a href="https://gta6pocket.com/en/endings/" target="_blank" rel="noopener">GTA6 Pocket – Enden</a></li>
+        <li><a href="https://outputlag.com/guides/gta-6-endings/" target="_blank" rel="noopener">Output Lag – Enden</a></li>
+        <li><a href="https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/" target="_blank" rel="noopener">PowerPyx – Money Guide</a></li>
+        <li><a href="https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide" target="_blank" rel="noopener">GTABase – Money-Making Guide</a></li>
+        <li><a href="https://www.gamerbolt.com/gta-6-money-guide/" target="_blank" rel="noopener">GamerBolt – Money Guide</a></li>
+        <li><a href="https://www.wikigtavi.com/guides/gta-6-easter-eggs-secrets" target="_blank" rel="noopener">WikiGTAVI – Easter Eggs vom ersten Tag</a></li>
+        <li><a href="https://nerdism.com/gta-6-easter-eggs-secrets-live/" target="_blank" rel="noopener">Nerdism – Easter Eggs, laufend aktualisiert</a></li>
+        <li><a href="https://www.redbull.com/int-en/gta-6-easter-eggs" target="_blank" rel="noopener">Red Bull – Easter Eggs</a></li>
+        <li><a href="https://gtaside.com/tips/gta6/easter-eggs/" target="_blank" rel="noopener">GTASide – Easter Eggs</a></li>
+        <li><a href="https://heistatlas.com/en/database/secrets/" target="_blank" rel="noopener">HeistAtlas – Secrets-Datenbank</a></li>
+        <li><a href="https://gta6.wiki.fextralife.com/Trophy_and_Achievement_Guide" target="_blank" rel="noopener">Fextralife – Trophäen-Guide</a></li>
+        <li><a href="https://outputlag.com/guides/gta-6-trophy-list/" target="_blank" rel="noopener">Output Lag – Trophäenliste</a></li>
+        <li><a href="https://sixstash.com/g/trophies" target="_blank" rel="noopener">Sixstash – Trophäen-Guide</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fan-Guide ohne Verbindung zu Rockstar Games. Stand der Infos: 25.11.2026, knapp eine Woche nach Release. Was nur eine Quelle meldet, ist gekennzeichnet.</p>
+    <p>Trophäen und Funde im Spielstand werden jeden Abend automatisch aktualisiert.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $=id=>document.getElementById(id);
+
+  /* Szene: Skyline, Sterne, Spiegelungen, Palmen */
+  let seed=7;
+  const rnd=()=>{seed=seed*16807%2147483647;return (seed-1)/2147483646;};
+  let stars="";
+  for(let i=0;i<46;i++){stars+='<circle cx="'+(rnd()*1600).toFixed(0)+'" cy="'+(rnd()*140).toFixed(0)+'" r="'+(0.6+rnd()*1.3).toFixed(1)+'" opacity="'+(0.3+rnd()*0.6).toFixed(2)+'"/>';}
+  $("stars").innerHTML=stars;
+  let stripes="";
+  for(let k=0;k<6;k++){stripes+='<rect x="600" y="'+(250+k*13)+'" width="400" height="'+(2+k*1.6).toFixed(1)+'"/>';}
+  $("stripes").innerHTML=stripes;
+  let city="",lights="";
+  for(let x=150;x<1460;){
+    const w=24+Math.floor(rnd()*46);
+    const near=Math.abs(x-800)<300;
+    const h=26+Math.floor(rnd()*(near?160:90));
+    city+='<rect x="'+x+'" y="'+(300-h)+'" width="'+w+'" height="'+h+'"/>';
+    if(rnd()<.25){city+='<rect x="'+(x+w/2-1)+'" y="'+(300-h-14)+'" width="2" height="14"/>';}
+    for(let wy=300-h+8;wy<292;wy+=12){for(let wx=x+5;wx<x+w-6;wx+=9){if(rnd()<.15){lights+='<rect x="'+wx+'" y="'+wy+'" width="4" height="5"/>';}}}
+    x+=w+2+Math.floor(rnd()*7);
+  }
+  $("city").innerHTML=city;
+  $("lights").innerHTML=lights;
+  let refl="";
+  for(let k=0;k<8;k++){const w=280-k*30;refl+='<rect class="ref" x="'+(800-w/2)+'" y="'+(308+k*11)+'" width="'+w+'" height="3" rx="1.5" fill="url(#glint)" opacity="'+(0.95-k*0.09).toFixed(2)+'"/>';}
+  $("refl").innerHTML=refl;
+  const palm=(x,h,lean,s)=>{
+    const cx=x+lean,cy=410-h;
+    let g='<path d="M'+x+' 410 Q'+(x+lean*0.2)+' '+(410-h*0.55)+' '+cx+' '+cy+'" fill="none" stroke-width="'+(11*s).toFixed(1)+'" stroke-linecap="round"/>';
+    [-48,-22,4,30].forEach(a=>{g+='<use href="#fr" transform="translate('+cx+' '+cy+') rotate('+a+') scale('+s+')"/>';});
+    [-48,-22,4,30].forEach(a=>{g+='<use href="#fr" transform="translate('+cx+' '+cy+') scale('+(-s)+' '+s+') rotate('+a+')"/>';});
+    g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(7*s).toFixed(1)+'" stroke="none"/>';
+    return g;
+  };
+  $("palms").innerHTML=palm(250,190,-22,.85)+palm(470,235,26,1)+palm(1140,300,-38,1.25)+palm(1300,245,24,1.05);
+
+  /* Route */
+  const chapters=[
+    {n:1,name:"Just Like Paradise",area:"Leonida Keys (mit Prolog)",count:"22 Pflichtmissionen"},
+    {n:2,name:"Paradise Lost",area:"Port Gellhorn",count:"11 Pflicht + 2 optional"},
+    {n:3,name:"Tits, Ass, Drug Money",area:"Vice City",count:"26 Pflicht + 1 optional"},
+    {n:4,name:"Vice City, Baby",area:"Vice City",count:"25 Pflichtmissionen"},
+    {n:5,name:"Top of the World, Ma",area:"Vice City und Leonida",count:"7 Pflichtmissionen"}
+  ];
+  $("route").innerHTML=chapters.map(c=>'<li class="stop"><span class="shield" aria-hidden="true">'+c.n+'</span><h3><span class="sr">Kapitel '+c.n+': </span>'+esc(c.name)+'</h3><span class="area">'+esc(c.area)+'</span><span class="count mono">'+esc(c.count)+'</span></li>').join("");
+
+  /* Geld-Skala, logarithmisch */
+  const MIN=500,MAX=300000,L0=Math.log10(MIN),L1=Math.log10(MAX);
+  const pos=v=>(Math.log10(v)-L0)/(L1-L0)*100;
+  const ticks=[1000,10000,100000];
+  const tickLabel={1000:"1.000 $",10000:"10.000 $",100000:"100.000 $"};
+  const money=[
+    {k:"Kap. 1",name:"Läden ausrauben",how:"von Anfang an",v:2000,kind:"bis",label:"bis ca. 2.000 $"},
+    {k:"Kap. 2",name:"Autos an Moses",how:"Mission „Take A Vehicle to Moses“, nur ohne Tracker",v:1000,kind:"ab",label:"ab 1.000 $ · 1–2 Min."},
+    {k:"Kap. 3",name:"Tracker-Autos verkaufen",how:"bei Pay 'n' Spray, früh in Kapitel 3",v:4000,kind:"ab",label:"ab 4.000 $"},
+    {k:"Kap. 3",name:"Juweliere ausrauben",how:"Mission „Yasmani's Jewelry Jobs“, Beute beim Hehler verkaufen",lo:10000,hi:25000,label:"10.000–25.000 $ pro Laden"},
+    {k:"Kap. 3",name:"Supersportwagen für Randy",how:"Key Cloner aus „Clonin' Keys, Makin' GS“, 18 Autos",v:30000,kind:"ab",label:"ab 30.000 $ ohne Kratzer"},
+    {k:"Kap. 3",name:"Story-Belohnung",how:"automatisch am Kapitelende",v:120000,label:"120.000 $ einmalig"},
+    {k:"Kap. 4",name:"Geldtransporter-Tipps",how:"2 Payday Loans + „That's Where The Money Is…“",v:10000,label:"10.000 $"},
+    {k:"Kap. 4",name:"Bad Driver! (Felipe)",how:"vor „Power Play“, verpassbar",v:20000,label:"20.000 $ einmalig"},
+    {k:"Kap. 4",name:"Banktresore",how:"über „That's Where The Money Is…“, vor dem Finale",v:205000,kind:"bis",label:"bis 205.000 $ · ca. 5 Min."},
+    {k:"Nach der Story",name:"Tresore in Schleife",how:"weiter verfügbar",lo:100000,hi:200000,label:"100.000–200.000 $ alle ca. 5 Min."}
+  ];
+  const grid=ticks.map(t=>'<span class="grid-line" style="left:'+pos(t).toFixed(2)+'%"></span>').join("");
+  const axis='<div class="lrow axisrow" role="row"><div class="lhead"></div><div class="axis" aria-hidden="true">'+ticks.map(t=>'<span style="left:'+pos(t).toFixed(2)+'%">'+tickLabel[t]+'</span>').join("")+'</div></div>';
+  const rows=money.map(m=>{
+    let mark="";
+    if(m.lo){
+      mark='<span class="bar" style="left:'+pos(m.lo).toFixed(2)+'%;width:'+(pos(m.hi)-pos(m.lo)).toFixed(2)+'%"></span>';
+    }else{
+      if(m.kind==="ab"){const a=pos(m.v),b=pos(m.v*2.5);mark+='<span class="tail up" style="left:'+a.toFixed(2)+'%;width:'+(b-a).toFixed(2)+'%"></span>';}
+      if(m.kind==="bis"){const c=pos(m.v/2.5),d=pos(m.v);mark+='<span class="tail down" style="left:'+c.toFixed(2)+'%;width:'+(d-c).toFixed(2)+'%"></span>';}
+      mark+='<span class="dot" style="left:'+pos(m.v).toFixed(2)+'%"></span>';
+    }
+    return '<div class="lrow" role="row"><div class="lhead" role="cell"><span class="ltitle"><span class="chip">'+esc(m.k)+'</span>'+esc(m.name)+'</span><span class="lunlock">'+esc(m.how)+'</span><span class="lval mono">'+esc(m.label)+'</span></div><div class="track" role="cell" aria-label="'+esc(m.label)+'">'+grid+mark+'</div></div>';
+  }).join("");
+  $("ladder").innerHTML=axis+rows+axis;
+
+  /* Inhalte: Easter Eggs und Trophäen (der Stand kommt aus der Datenbank) */
+  const pin='<svg width="12" height="15" viewBox="0 0 12 15" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 15 6 15s6-4.7 6-9.1C12 2.6 9.3 0 6 0Zm0 8.2A2.3 2.3 0 1 1 6 3.6a2.3 2.3 0 0 1 0 4.6Z" fill="currentColor"/></svg>';
+  const multi=[
+    {id:"osterei",t:"Das echte Osterei",p:"Höchster Funkturm, Vice-Dale County",d:"Etwa 6–7 Minuten hochklettern, ein Ei aus dem Nest nehmen und mit voll aufgeladener Kraftanzeige hinunterwerfen: kurze Gag-Szene. Oben startet ein BASE-Jump mit Checkpoints."},
+    {id:"skunk-ape",t:"Skunk Ape (Bigfoot)",p:"Gullet Marsh, südlich der Gambit Bay",d:"Nur nachts. Kirks Aushänge hängen ab Kapitel 1, Kirk sitzt in Skeeter's Bar in Hamlet. Bei der ersten Sichtung frisst er an einem Reh; folge ihm ins Unterholz zu einem Totem-Schrein."},
+    {id:"dexter",t:"Dexters Wohnblock",p:"Washington Island bei Top Fun Drones, Vice Beach",d:"Nur von außen. Auf dem Dach steht eine Werkzeugkiste mit Spritze, Messer, Klebeband und Seil."},
+    {id:"jetski-hund",t:"Hund auf dem Jetski",p:"Offenes Meer",d:"Weit rausfahren, ins Wasser springen und auf Bellen warten. „Cool Dog“ bringt dich zu einer Hunde-Insel: Portemonnaie mit 1.218 $ und Sonnenbrille, dazu ein Jetski für die Rückfahrt."},
+    {id:"boot-gps",t:"Los Santos im Boot-GPS",p:"Boot bei Jasons Haus",d:"Das Navi auf dem Boot zeigt die Karte aus GTA V."},
+    {id:"memoiren",t:"Liberty-City-Memoiren",p:"Jasons Haus, Key Lento",d:"Das Buch „Lethal by Design“ auf dem Beistelltisch an der Hintertür. Nur in Kapitel 1."},
+    {id:"ufo-entfuehrung",t:"UFO-Entführung",p:"Straße beim Starlet Motel, Kelly County",d:"Ab Kapitel 2 gegen 2 Uhr nachts, allein: verlassenes Auto mit offenen Türen, der Spur in den Wald folgen, der Frau helfen und sie zurückbringen. Gibt „The Truth Is Out There“; erscheint nicht jedes Mal."},
+    {id:"riesenkrabbe",t:"Riesenkrabbe",p:"Außenposten im Gullet Marsh",d:"Strom am Sicherungskasten draußen wiederherstellen, das Tagebuch am Computer lesen, dann wegschauen."},
+    {id:"belville",t:"Verschwörer-Versteck",p:"Belville, Leonard County",d:"Das Versteck eines Verschwörungstheoretikers in einer Garage."},
+    {id:"red-dead",t:"Red-Dead-Anspielungen",p:"Jacob's Tavern in Millport",d:"Der Roman „The Cowboy's Prayer is to Die Young“, ein weiterer nördlich von Taco Bomb in West Kalaga."},
+    {id:"paul-walker",t:"Paul-Walker-Auto",p:"Villengarage auf Vespucci Island",d:"Ein grüner Tuner als Hommage. Einbrechen und mitnehmen."},
+    {id:"morgan-hut",t:"Arthur-Morgan-Hut",p:"Flohmarkt in Port Gellhorn",d:"In Kapitel 2 für etwa 5 $."},
+    {id:"papageien",t:"Sprechende Papageien",p:"Spirituosenladen in den Keys",d:"Kampf gewinnen, mit den Papageien reden. Einer sagt „generator“, am Generator liegen etwa 1.200 $."},
+    {id:"chiliad",t:"Mount-Chiliad-Gespräch",p:"Vor einer Bar, frühe Mission",d:"In einer Mission mit Donnie und Brian reden zwei Männer über einen Jetpack-Bunker."},
+    {id:"klingelton",t:"Michaels Klingelton",p:"Handy-Einstellungen",d:"„Wind Chimes“ lässt sich als Klingelton wählen."},
+    {id:"monument",t:"Monument of Leonidan Supremacy",p:"Manifest Canyon, Kelly County",d:"Der Controller vibriert wie Morsezeichen. Noch ungelöst."}
+  ];
+  const single=[
+    {id:"kalaga",t:"Steinkreise",p:"Gipfel des Mount Kalaga",d:"Steinkreise auf dem Gipfel. Der Krater aus frühen Meldungen ist nicht bestätigt."},
+    {id:"code-2314",t:"Code 2314",p:"Verlassene Forschungsanlage im Süden Leonidas",d:"Der Code steht als Striche über dem Tastenfeld. Eine Seite nennt 2-3-4-1."},
+    {id:"rx-men",t:"RX-Men-Comic",p:"24/7 in Key Lento",d:"Eine Comic-Parodie, die du im Laden kaufen kannst."},
+    {id:"kleinkram",t:"Kleine Anspielungen",p:"Verteilt",d:"Lila Nilpferd-Mülleimer am Starlet Motel, Fabien LaRouche im Magazin „Body Copy“. Leguan im Tommy-Vercetti-Hemd, Gartenzwerge, Wüsten-Postkarten, Mr. Raspberry Jam und den Podcast über Floyd und Debra nennt nur eine Seite."},
+    {id:"love-fist",t:"Love-Fist-Aufkleber",p:"Starlet Motel",d:"An einer Tür des Motels."},
+    {id:"the-vault",t:"Geheimer Radiosender",p:"Club The Vault, Downtown Vice City",d:"Das rote Poster im Club mit WAiNK scannen."},
+    {id:"vc2002",t:"Vice City 2002",p:"12 LPL-Umspannwerke",d:"Alle finden; Belohnung sind Tommys Hemd und Motorrad. Unbestätigt."},
+    {id:"pentagramm",t:"Pentagramm-Lagerhalle",p:"Nördlich von Capri",d:"Eine unmarkierte Halle mit Ritualspuren."},
+    {id:"hoelle",t:"Höllen-Mission",p:"Nördlich von Port Gellhorn",d:"Haus mit offener Garage (Metalheads, Van, Lagerfeuer): Schrotflinte, Oberteil, Tattoo und mehr Gesundheit."},
+    {id:"einzel",t:"Weitere Einzelmeldungen",p:"Verteilt",d:"Red-Hulk-Parodie beim Erdbeerbauern, Mario-und-Luigi-Mützen in Ruinen im Lummox County, Panzer und Kampfjet auf der Mile Zero Air Station, Kennzeichen „ASS MAN“ im Abschlepphof in Hamlet, Aufkleber „Petty Forever“, „Tenebrae Lux“ in Kapitel 1, ein Sam-Houser-Cameo."}
+  ];
+  const cards=[
+    {id:"karten-919",t:"NINE 1 NINE Dancers",p:"Sammelkarten",d:"36 Karten im Set."},
+    {id:"karten-manatees",t:"Vice City Manatees",p:"Sammelkarten",d:"Anzahl der Karten noch unbekannt. Drei komplette Sets geben die Trophäe „Don't Touch My Deck“."}
+  ];
+  const B="Bronze",S="Silber",G="Gold",P="Platin";
+  const groups=[
+    {name:"Story",items:[
+      ["Just Like Paradise",B,1,"„Gone Fishing“ abschließen"],
+      ["Paradise Lost",B,1,"Kapitel 1 beenden"],
+      ["T**s Ass Drug Money",B,1,"Kapitel 2 beenden"],
+      ["Vice City, Baby!",B,1,"Kapitel 3 beenden"],
+      ["Top Of the World, Ma",B,1,"Kapitel 4 beenden"],
+      ["You Gotta Know When to Get Off",G,1,"Letzte Mission schaffen"],
+      ["Trust",B,1,"„Breakfast Run“ abschließen"],
+      ["Break the Bank",B,1,"„The Cartel Heist“ abschließen"],
+      ["Family Matters",B,1,"„Child's Play“ abschließen"],
+      ["DWNFALL",B,1,"„Headliners“ abschließen"],
+      ["Hi-Jacked",B,1,"„VCIA Takedown“ abschließen"],
+      ["Snow Storm",B,1,"„Operation Savage Glory“ abschließen"]
+    ]},
+    {name:"Nebengeschichten",items:[
+      ["Strangers & Freaks",S,0,"8 Strangers-Reihen abschließen; Andy, Billy, Tyrone, Moses, Yasmani und Eddie zählen nicht"],
+      ["This Was No Boat Accident",B,1,"Kentons Reihe beenden"],
+      ["The Lone Rider",B,1,"Billys Reihe beenden"],
+      ["Road to Rehabilitation",B,1,"Andys Reihe beenden"],
+      ["Supply & Demand",B,1,"Randys Reihe beenden"],
+      ["Spin On This!",B,1,"Tyrones Reihe beenden"],
+      ["Fair Game",B,1,"Ein besonderes Tier für Bret jagen"]
+    ]},
+    {name:"Aktivitäten",items:[
+      ["Cunning Stunts",S,0,"250 Stunts"],
+      ["The Shootist",S,0,"Gold in allen Schießstand-Aufgaben"],
+      ["Maximum Withdrawal",S,0,"5 Banktresore ausrauben und entkommen"],
+      ["Don't Touch My Deck",S,0,"3 Sammelkarten-Sets komplett"],
+      ["You WAiNKer!",S,0,"An 100 Orten WAiNKen"],
+      ["Master of None",B,0,"Jede Aktivität einmal ausprobieren"],
+      ["Earn Cash, Not Kudos",B,0,"20 verschiedene Rennen gewinnen"],
+      ["Hot Together",B,0,"4 Sterne zusammen mit dem Partner abschütteln"],
+      ["Retail Therapy",B,0,"3 Läden mit dem Partner ausrauben, ohne die Fahndung zu verlieren"],
+      ["Whip It Good",B,0,"100 Fahrzeuge entdecken"],
+      ["The Goodtime State",B,0,"Ganz Leonida erkunden"],
+      ["Pest Control",B,0,"Bei jeder Gang eine illegale Operation ausrauben"],
+      ["Dime on the Dollar",B,0,"250.000 $ markiertes Geld waschen"],
+      ["Top Fun",B,0,"An jedem Ort ein Drohnenrennen gewinnen"],
+      ["Treat Yo Self",B,0,"100.000 $ in Läden ausgeben"],
+      ["Little Boxes",B,0,"Alle 8 kaufbaren Garagen kaufen (ca. 160.000 $, ab „Daily Driver“ in Kap. 2)"],
+      ["On the Spot",B,0,"10 Fahrzeuge bei Scooter Bros registrieren"],
+      ["Baited My Tackle",B,0,"Cal beim Angeln schlagen"],
+      ["Stick Fiddler",B,0,"Ein Arcade-Spiel durchspielen"],
+      ["Positive Mental Attitude",B,0,"An allen 18 Meditationsorten meditieren. Die Meditation in Jasons Haus gibt es nur in Kapitel 1; ob sie zählt, ist strittig"],
+      ["Gunslinger",B,0,"5 Kills in einem Combat Focus"],
+      ["Sneakthief",B,0,"Einen Juwelier unbemerkt ausrauben"],
+      ["A Classic Blitz Play",B,0,"Einen Geldtransporter ausrauben und entkommen"],
+      ["One Last Thing",B,0,"50 Challenges schaffen"],
+      ["Catch Me If You Can",B,1,"Ein Passagierflugzeug am VCIA stehlen und abheben"],
+      ["Challenging Tank",B,1,"In einen Militärpanzer steigen"],
+      ["Let's Go Bowling",B,1,"Wertsachen aus der Kingpin-Bowlingbahn stehlen und entkommen"],
+      ["Personal Best",B,1,"Stärke bei Jason und Lucia maximieren; ab „Coffee Break“ (Kap. 2) zusammen trainieren"]
+    ]},
+    {name:"Sonstige",items:[
+      ["Vice Got a Price!",P,0,"Alle anderen Trophäen"],
+      ["A Long Road",G,0,"100 % Spielfortschritt. Verpassbar, wenn mehr als 4 der 9 frühen Magazine und Bücher fehlen (eine Quelle)"],
+      ["Actions Speak Louder",B,1,"500 Aktionen, die dein Kriminalprofil verändern; kommt meist nebenbei"],
+      ["In The Beginning…",B,1,"Einen Apple Martini an der Ocean View Rooftop Bar trinken"],
+      ["Capital Offense",B,1,"Mit dem blauen Banshee aus dem Autohaus im Süden von Vice City durchs Schaufenster fahren (braucht den Key Cloner)"],
+      ["Bad Luck, I Guess",B,1,"Laut einer Quelle: nach „Credit Check“ als Lucia allein die Payday Loans in Little Cuba noch einmal ausrauben und zu Fuß entkommen"],
+      ["The Truth Is Out There",B,1,"Die UFO-Entführung, siehe Easter Eggs"],
+      ["Ten Pin",B,1,"Auf einem Motorrad 10 Passanten in 60 Sekunden runtertreten"]
+    ]}
+  ];
+
+  /* Namen tolerant vergleichen (Groß/klein, Satzzeichen, Sternchen) */
+  const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+  const fmtStamp=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso||"");return m?(m[3]+"."+m[2]+"."+m[1]+", "+m[4]+":"+m[5]+" Uhr"):"";};
+  const fmtDay=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?(m[3]+"."+m[2]+"."):"";};
+  const note=text=>{const n=$("livenote");if(text){n.textContent=text;n.hidden=false;}else{n.hidden=true;n.textContent="";}};
+
+  /* st = null: Stand noch nicht da; sonst {abgleich, trophaeen:{Name:Datum}, eier:[ids], fehler?} */
+  const render=st=>{
+    const have=!!st;
+    const found={};((st&&st.eier)||[]).forEach(id=>{found[id]=true;});
+    const earned={};const tr=(st&&st.trophaeen)||{};
+    Object.keys(tr).forEach(k=>{earned[norm(k)]=tr[k]||true;});
+
+    const egg=(e,src)=>{
+      const f=!!found[e.id];
+      const stamp=have?('<span class="stamp'+(f?'':' todo')+'">'+(f?'Gefunden':'Offen')+'</span>'):'';
+      return '<article class="egg'+(f?' found':'')+'">'+stamp+'<h4>'+esc(e.t)+'</h4><span class="pin">'+pin+esc(e.p)+'</span><p>'+esc(e.d)+'</p>'+(src?'<span class="src">'+src+'</span>':'')+'</article>';
+    };
+    $("eggs-multi").innerHTML=multi.map(e=>egg(e,"Mehrere Quellen")).join("");
+    $("eggs-single").innerHTML=single.map(e=>egg(e,"Eine Quelle")).join("");
+    $("eggs-cards").innerHTML=cards.map(e=>egg(e,"")).join("");
+    const all=multi.concat(single);
+    $("egg-total").textContent=all.length;
+    $("egg-count").textContent=have?all.filter(e=>found[e.id]).length:"–";
+
+    const count={Platin:0,Gold:0,Silber:0,Bronze:0};let got=0,total=0;
+    $("tgroups").innerHTML=groups.map(g=>{
+      let gotHere=0;
+      const lis=g.items.map(t=>{
+        total++;count[t[1]]++;
+        const e=earned[norm(t[0])];if(e){got++;gotHere++;}
+        const flag=e?("Erhalten"+(typeof e==="string"&&fmtDay(e)?" "+fmtDay(e):"")):(t[2]?"Versteckt":"");
+        return '<li class="'+(e?'got':'')+'"><span class="medal m-'+t[1]+'" title="'+t[1]+'" aria-label="'+t[1]+'"></span><span class="tname">'+esc(t[0])+'</span><span class="tflag">'+esc(flag)+'</span><span class="tdesc">'+esc(t[3])+'</span></li>';
+      }).join("");
+      return '<div class="tgroup"><div class="subhead"><h3>'+esc(g.name)+'</h3><span class="note mono">'+(have?gotHere:"–")+' / '+g.items.length+'</span></div><ul class="tlist">'+lis+'</ul></div>';
+    }).join("");
+    $("legend").innerHTML=["Platin","Gold","Silber","Bronze"].map(k=>'<span><span class="medal m-'+k+'"></span> '+count[k]+' '+k+'</span>').join("");
+    $("t-all").textContent=total;
+    $("t-got").textContent=have?got:"–";
+    $("t-pct").textContent=have?Math.round(got/total*100):"–";
+    $("sign-t").textContent=(have?got:"–")+" / "+total;
+    $("t-bar").style.width=have?(got?Math.max(got/total*100,1.8).toFixed(1)+"%":"0"):"0";
+    $("meter").setAttribute("aria-label",have?(got+" von "+total+" Trophäen erhalten"):"Trophäenstand wird geladen");
+
+    const stamp=st&&st.abgleich?fmtStamp(st.abgleich):"";
+    const line=have?(stamp?("Letzter Abgleich: "+stamp):"Noch kein Abgleich gespeichert"):"Letzter Abgleich wird geladen …";
+    $("stand-hero").textContent=line;$("stand-t").textContent=line;
+    $("stand-hero").className="stand live"+(have?(st.fehler?" warn":" ok"):"");
+    if(st&&st.fehler){note("Letzter Abgleich fehlgeschlagen: "+st.fehler);}
+  };
+
+  render(null);
+
+  /* Spielstand aus stand.json (wird jeden Abend aktualisiert) */
+  fetch("stand.json",{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json();})
+    .then(st=>render(st&&typeof st==="object"?st:{}))
+    .catch(()=>note("Der Spielstand konnte gerade nicht geladen werden. Alles andere gilt trotzdem."));
+}
+</script>
+</body>
+</html>
